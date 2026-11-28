@@ -20,7 +20,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Young+Serif&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Young+Serif&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --azul:#0F7A66; --sobre-azul:#fff; --azafran:#F2B33D; --tomate:#D64933;
@@ -284,6 +284,39 @@ body.modo-carta input,body.modo-carta select,body.modo-carta textarea{background
 .ca-pers .ca-carta{margin:0 0 6px}
 .ca-lnk{background:none;border:0;color:#7A4E00;font-weight:700;cursor:pointer;padding:2px 0;font-size:13px}
 
+/* La Quiniela: título en rojo */
+body.modo-q .marca{color:#E01E37}
+
+/* ═══ Rezamos por…: marfil, luz de vela, granate ═══ */
+.t-rez{background:radial-gradient(circle at 30% 25%,#FFF3D1 0%,#F4E6C8 45%,#E7D3AE 100%);color:#5E1621}
+.t-rez .ti-t{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:23px;line-height:1.05;color:#6E1C27;white-space:nowrap}
+.t-rez .ti-s{color:#6B4A3A}
+.t-rez::after{background-image:radial-gradient(circle at 50% 50%,#B8862E 0 1.6px,transparent 2px)!important;opacity:.55}
+.vela{display:block}
+.vela .llama{transform-origin:50% 90%;animation:llama 2.6s ease-in-out infinite}
+@keyframes llama{0%,100%{transform:scale(1,1) rotate(-1deg)}40%{transform:scale(.94,1.06) rotate(2deg)}70%{transform:scale(1.03,.96) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.vela .llama{animation:none}}
+body.modo-rez{--azul:#7A1F2B;--sobre-azul:#FFF8EA;--fondo:#F8F1E3;--papel:#FFFCF5;--tinta:#3A2418;--suave:#86695A;--linea:#E9DCC4;color-scheme:light;background:#F8F1E3}
+@media (prefers-color-scheme:dark){ body.modo-rez{--azul:#E8B4A0;--sobre-azul:#2A1712;--fondo:#1F1612;--papel:#2A1F19;--tinta:#F3E8D8;--suave:#BFA894;--linea:#3E2F26;color-scheme:dark;background:#1F1612} }
+body.modo-rez .marca{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:var(--azul);letter-spacing:0}
+body.modo-rez .azulejo{background-color:#7A1F2B;background-image:radial-gradient(circle at 50% 50%,#F2C66D 0 2px,transparent 2.5px);background-size:16px 18px}
+.rz-semana{text-align:center;background:var(--papel);border:1px solid var(--linea);border-radius:22px;padding:22px 18px 20px;margin:4px 0 20px;
+  box-shadow:0 18px 40px -26px #8a5a2a, inset 0 0 60px -30px #F2C66D}
+.rz-semana .vela{margin:0 auto 6px;width:54px;height:84px}
+.rz-semana p{margin:0;color:var(--suave);font-size:15px}
+.rz-semana h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:36px;line-height:1.1;margin:6px 0 4px;color:var(--azul)}
+.rz-semana .mot{font-style:italic;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;color:var(--tinta)}
+.rz-cab{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px}
+.rz-cab h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:24px;margin:0;color:var(--azul)}
+.rz-cab span{color:var(--suave);font-size:14px}
+.rz-lista{list-style:none;margin:0 0 14px;padding:0;background:var(--papel);border:1px solid var(--linea);border-radius:18px;overflow:hidden}
+.rz-lista li button{display:flex;gap:12px;align-items:baseline;width:100%;text-align:left;border:0;border-top:1px solid var(--linea);background:none;padding:12px 16px;cursor:pointer;font:inherit;color:var(--tinta)}
+.rz-lista li:first-child button{border-top:0}
+.rz-lista .cruz{flex:none;color:#B8862E;font-size:14px}
+.rz-lista b{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;font-weight:700;display:block;line-height:1.15}
+.rz-lista small{display:block;color:var(--suave);font-size:14px;font-style:italic}
+.rz-lista li.mia button{background:color-mix(in srgb,#F2C66D 18%,transparent)}
+
 /* Configuración de avisos */
 .av-card{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:14px;margin-bottom:12px}
 .av-card.off{opacity:.6}
@@ -349,7 +382,7 @@ const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto"
 const MES_C = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 
 /* ---------- Estado ---------- */
-const S = { carta:{ unsub:[], personas:[], items:[], estados:{}, cfg:null, tab:"mia", temp:null, abiertos:new Set() }, nm:[], nmQ:"", unsubNm:null, uid:null, yo:null, esAdmin:false, miembros:[], lunes:null, dias:{}, vista:"hub", diaSel:null, esJugador:false, nombreQ:"", q:null,
+const S = { rz:[], rzSemana:null, unsubRz:[], carta:{ unsub:[], personas:[], items:[], estados:{}, cfg:null, tab:"mia", temp:null, abiertos:new Set() }, nm:[], nmQ:"", unsubNm:null, uid:null, yo:null, esAdmin:false, miembros:[], lunes:null, dias:{}, vista:"hub", diaSel:null, esJugador:false, nombreQ:"", q:null,
             unsubDias:null, unsubMiem:null, parts:null, nu:{ u:"", n:"", id:"", t:"casa" } };
 
 /* ---------- Utilidades ---------- */
@@ -399,6 +432,7 @@ onAuthStateChanged(auth, async u => {
   escucharMiembros();
   escucharNomeolvides();
   escucharCarta();
+  if (S.yo) escucharRezamos();
   if (S.yo) escucharSemana();
   if (S.esJugador) cargarEstadoQuiniela();
   irAlEnlace();
@@ -418,7 +452,8 @@ const AV_DEF = {
   qCerrada:    { activo:true, titulo:"Jornada {jornada} cerrada", texto:"Ya se pueden ver los pronósticos de todos." },
   qResultados: { activo:true, titulo:"Jornada {jornada}: resultados completos", texto:"Ya están los 14 resultados y el pleno al 15. Mira cómo ha quedado la jornada." },
   qTablas:     { activo:true, titulo:"Tablas actualizadas", texto:"Se han actualizado los resultados reales de las tablas. Mira cómo vas." },
-  nomeolvides: { activo:true, hora:"06:00", titulo:"🌼 Nomeolvides", texto:"{efemeride}" }
+  nomeolvides: { activo:true, hora:"06:00", titulo:"🌼 Nomeolvides", texto:"{efemeride}" },
+  rezamos:     { activo:true, dia:1, hora:"06:00", titulo:"🕯️ Rezamos por…", texto:"Esta semana rezas por {intencion}." }
 };
 const AV_INFO = [
   ["La Planilla", [
@@ -434,7 +469,9 @@ const AV_INFO = [
     ["qResultados", "Resultados completos", "A todos, con los 14 resultados y el pleno.", ["jornada"]],
     ["qTablas", "Tablas actualizadas", "A todos (como mucho uno por hora).", []]]],
   ["Nomeolvides", [
-    ["nomeolvides", "Fechas del día", "A toda la familia, un aviso por cada cumpleaños o aniversario del día.", ["efemeride"]]]]
+    ["nomeolvides", "Fechas del día", "A toda la familia, un aviso por cada cumpleaños o aniversario del día.", ["efemeride"]]]],
+  ["Rezamos por…", [
+    ["rezamos", "Intención de la semana", "A cada uno, la persona por la que le toca rezar. El reparto se hace a esta hora aunque el aviso esté desactivado.", ["intencion", "nombre", "motivo"]]]]
 ];
 const HORAS = []; for (let h = 0; h < 24; h++) for (const m of [0, 15, 30, 45]) HORAS.push(`${pad(h)}:${pad(m)}`);
 const DIAS_SEM = [[1,"Lunes"],[2,"Martes"],[3,"Miércoles"],[4,"Jueves"],[5,"Viernes"],[6,"Sábado"],[0,"Domingo"]];
@@ -732,6 +769,70 @@ async function caCambiar(id, campo, valor) {
   } catch (x) { toast("No se pudo guardar (" + x.code + ")."); }
 }
 
+/* ═══════════════ REZAMOS POR… ═══════════════ */
+function vela(w = 40) {
+  return `<svg class="vela" viewBox="0 0 60 96" width="${w}" height="${w * 1.6}" aria-hidden="true">
+    <defs><radialGradient id="halo" cx="50%" cy="32%" r="45%"><stop offset="0" stop-color="#FFE7A3" stop-opacity=".85"/><stop offset="1" stop-color="#FFE7A3" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="30" cy="28" r="28" fill="url(#halo)"/>
+    <g class="llama"><path d="M30 8 C38 20 38 30 30 38 C22 30 22 20 30 8 Z" fill="#F5A623"/><path d="M30 18 C34 25 34 31 30 35 C26 31 26 25 30 18 Z" fill="#FFF2C4"/></g>
+    <rect x="29" y="37" width="2" height="6" fill="#4A3020"/>
+    <rect x="18" y="43" width="24" height="46" rx="3" fill="#FBF3E1" stroke="#E3D2B0"/>
+    <path d="M18 47 q6 5 12 0 q6 -5 12 0" fill="none" stroke="#E3D2B0"/></svg>`;
+}
+function escucharRezamos() {
+  S.unsubRz.push(onSnapshot(collection(db, "rezamos"), sn => {
+    S.rz = sn.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.ts?.seconds || 0) - (a.ts?.seconds || 0)); render(); }, () => {}));
+  S.unsubRz.push(onSnapshot(doc(db, "rezamos_semana", "actual"), d => { S.rzSemana = d.data() || null; render(); }, () => {}));
+}
+function rzMia() {
+  const id = S.rzSemana?.asignaciones?.[S.uid];
+  return id ? (S.rz.find(x => x.id === id) || { borrada: true }) : null;
+}
+function estadoRz() {
+  const m = rzMia();
+  if (m && !m.borrada) return `Esta semana: ${m.nombre}`;
+  return S.rz.length ? `${S.rz.length} persona${S.rz.length > 1 ? "s" : ""} en la lista` : "Añade a quien necesite oración";
+}
+function vRz() {
+  const m = rzMia();
+  let top;
+  if (m && !m.borrada) top = `<p>Esta semana rezas por</p><h2>${esc(m.nombre)}</h2>${m.motivo ? `<div class="mot">${esc(m.motivo)}</div>` : ""}`;
+  else if (m) top = `<p>La persona que te tocaba esta semana ya no está en la lista.</p><h2>Reza por todos</h2>`;
+  else top = `<p>Cada lunes, a primera hora, a cada uno le toca rezar por una persona de la lista.</p><h2>Rezamos por…</h2>`;
+  const mia = m && !m.borrada ? m.id : null;
+  return `<section class="rz-semana">${vela(54)}${top}</section>
+    <div class="rz-cab"><h3>Rezamos por…</h3><span>${S.rz.length} persona${S.rz.length === 1 ? "" : "s"}</span></div>
+    ${S.rz.length ? `<ul class="rz-lista">${S.rz.map(x => `<li class="${x.id === mia ? "mia" : ""}"><button data-act="rz-editar" data-id="${x.id}">
+      <span class="cruz">✝</span><span><b>${esc(x.nombre)}</b>${x.motivo ? `<small>${esc(x.motivo)}</small>` : ""}</span></button></li>`).join("")}</ul>`
+      : `<p class="pista">La lista está vacía.</p>`}
+    <button class="btn prim ancho" data-act="rz-nueva">+ Añadir a alguien</button>`;
+}
+function rzEditar(id) {
+  const x = id ? S.rz.find(r => r.id === id) : { nombre: "", motivo: "" };
+  if (!x) return;
+  abrirSheet(`<h3>${id ? esc(x.nombre) : "Añadir a alguien"}</h3><p class="sub">Rezamos por…</p>
+    <label class="campo">Nombre<input id="rz-n" maxlength="60" value="${esc(x.nombre)}" placeholder="Carmen, la vecina del 3º"></label>
+    <label class="campo">Motivo (opcional)<input id="rz-m" maxlength="100" value="${esc(x.motivo || "")}" placeholder="La operan de la rodilla"></label>
+    <div class="pie">${id ? `<button class="btn quitar" data-act="rz-baja">Dar de baja</button>` : ""}<button class="btn" data-act="cerrar">Cancelar</button><button class="btn prim" data-act="rz-ok">Guardar</button></div>`,
+  async (ev, v) => {
+    const a = ev.target.closest("[data-act]")?.dataset.act;
+    if (a === "rz-baja") {
+      if (!confirm(`¿Quitar a ${x.nombre} de la lista?`)) return;
+      cerrarSheet(); try { await deleteDoc(doc(db, "rezamos", id)); toast("Quitado de la lista."); } catch (e) { toast("No se pudo quitar (" + e.code + ")."); }
+      return;
+    }
+    if (a !== "rz-ok") return;
+    const nombre = v.querySelector("#rz-n").value.trim(), motivo = v.querySelector("#rz-m").value.trim();
+    if (!nombre) { toast("Escribe el nombre."); return; }
+    cerrarSheet();
+    try {
+      if (id) await updateDoc(doc(db, "rezamos", id), { nombre, motivo });
+      else await setDoc(doc(collection(db, "rezamos")), { nombre, motivo, autor: S.uid, ts: serverTimestamp() });
+      toast("Guardado 🕯️");
+    } catch (e) { toast("No se pudo guardar (" + e.code + ")."); }
+  });
+}
+
 /* ═══════════════ NOMEOLVIDES ═══════════════ */
 const NM_TIPOS = { cumple:{ic:"🎂", t:"Cumpleaños"}, boda:{ic:"💍", t:"Aniversario de boda"},
                    ordenacion:{ic:"✝️", t:"Aniversario de ordenación"}, fallecimiento:{ic:"🕯️", t:"Aniversario de fallecimiento"},
@@ -908,6 +1009,7 @@ function irAlEnlace() {
   else if ((h === "casa" || h === "mia") && S.yo) setVista(h);
   else if (h === "nm") setVista("nm");
   else if (h === "carta" && S.carta.temp && S.yo) setVista("carta");
+  else if (h === "rezamos" && S.yo) setVista("rezamos");
   history.replaceState(null, "", location.pathname);
 }
 
@@ -956,7 +1058,7 @@ function bloqueAvisos() {
 }
 
 function limpiar() {
-  S.unsubDias?.(); S.unsubMiem?.(); S.unsubNm?.(); (S.carta?.unsub || []).forEach(f => f());
+  S.unsubDias?.(); S.unsubMiem?.(); S.unsubNm?.(); (S.carta?.unsub || []).forEach(f => f()); (S.unsubRz || []).forEach(f => f()); S.unsubRz = []; S.rz = []; S.rzSemana = null;
   S.carta = { unsub:[], personas:[], items:[], estados:{}, cfg:null, tab:"mia", temp:null, abiertos:new Set() };
   Object.assign(S, { uid:null, yo:null, esAdmin:false, miembros:[], dias:{}, unsubDias:null, unsubMiem:null, parts:null, diaSel:null, esJugador:false, nombreQ:"", q:null, vista:"hub", avisos:null, token:null, nm:[], nmQ:"", unsubNm:null });
   cerrarSheet();
@@ -1048,12 +1150,13 @@ function render() {
   $("#yo-n").textContent = S.yo?.nombre || S.nombreQ || "";
   $("#yo").hidden = v !== "hub";
   $("#volver").hidden = v === "hub";
-  $("#titulo").textContent = { hub:"OlApp", admin:"Ajustes", quiniela:"La Quiniela", avisos:"Avisos", nm:"Nomeolvides", carta:"Mi Carta" }[v] || "La Planilla";
+  $("#titulo").textContent = { hub:"OlApp", admin:"Ajustes", quiniela:"La Quiniela", avisos:"Avisos", nm:"Nomeolvides", carta:"Mi Carta", rezamos:"Rezamos por…" }[v] || "La Planilla";
   $("#seg").hidden = !enPlanilla || !S.yo;
   document.querySelectorAll("#seg button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   document.body.classList.toggle("modo-q", q);
   document.body.classList.toggle("modo-nm", v === "nm");
   document.body.classList.toggle("modo-carta", v === "carta");
+  document.body.classList.toggle("modo-rez", v === "rezamos");
   $("#qwrap").hidden = !q; view.hidden = q;
   if (q) { const f = $("#qframe"); if (!f.dataset.cargado) { f.src = QUINIELA_URL; f.dataset.cargado = "1"; } return; }
   if (v !== "avisos" && v !== "nm") view.dataset.pintado = "";
@@ -1064,6 +1167,7 @@ function render() {
     return;
   }
   if (v === "carta") { view.innerHTML = vCarta(); if (!caPersona(S.uid) && S.carta.cfg) caAsegurarMia(); return; }
+  if (v === "rezamos") { view.innerHTML = vRz(); return; }
   if (v === "hub") view.innerHTML = vHub();
   else if (v === "admin") view.innerHTML = vAdmin();
   else if (!S.yo) view.innerHTML = `<div class="aviso mal"><p>Añádete a la familia en Ajustes para ver la planilla.</p></div>`;
@@ -1113,9 +1217,10 @@ function vHub() {
   if (S.yo) tiles.push(`<button class="tile t-plan" data-v="mia"><span class="ti-ic">🍽️</span><span class="ti-t">La Planilla</span><span class="ti-s">${esc(estadoPlanilla())}</span></button>`);
   tiles.push(`<button class="tile t-nm" data-v="nm"><span class="ti-ic">${flor("#DCEBFA", "#FFFFFF")}</span><span class="ti-t">Nomeolvides</span><span class="ti-s">${esc(estadoNm())}</span></button>`);
   if (S.carta.temp && S.yo) tiles.push(`<button class="tile t-carta" data-v="carta"><span class="ti-ic">${estrella()}</span><span class="ti-t">Mi Carta</span><span class="ti-s">${esc(estadoCarta())}</span></button>`);
+  if (S.yo) tiles.push(`<button class="tile t-rez" data-v="rezamos"><span class="ti-ic">${vela(34)}</span><span class="ti-t">Rezamos por…</span><span class="ti-s">${esc(estadoRz())}</span></button>`);
   if (S.esJugador) tiles.push(`<button class="tile t-quin" data-v="quiniela"><span class="ti-ic">⚽</span><span class="ti-t">La Quiniela</span><span class="ti-s">${esc(estadoQuiniela())}</span></button>`);
   return bannerInstalar() + `<p class="saludo">${nombre ? `Hola, ${esc(nombre)}` : "Hola"}</p>
-    <div class="tiles">${[...tiles.filter(t => !t.includes("t-nm") && !t.includes("t-carta")), ...tiles.filter(t => t.includes("t-carta")), ...tiles.filter(t => t.includes("t-nm"))].join("")}</div>
+    <div class="tiles">${["t-plan", "t-quin", "t-rez", "t-nm", "t-carta"].flatMap(k => tiles.filter(t => t.includes(k))).join("")}</div>
     ${bloqueAvisos()}
     <p style="margin:4px 0 12px"><button class="lnk" data-act="clave">🔑 Cambiar mi contraseña</button></p>
     ${S.esAdmin ? `<button class="btn ancho" data-v="admin">⚙️ Ajustes de OlApp</button>` : ""}`;
@@ -1467,6 +1572,8 @@ document.addEventListener("click", ev => {
     case "nm-nueva": nmEditar(null); break;
     case "nm-editar": nmEditar(d.id); break;
     case "nm-importar": nmImportar(); break;
+    case "rz-nueva": rzEditar(null); break;
+    case "rz-editar": rzEditar(d.id); break;
     case "ca-tab": S.carta.tab = d.t; render(); break;
     case "ca-abrir": S.carta.abiertos.has(d.p) ? S.carta.abiertos.delete(d.p) : S.carta.abiertos.add(d.p); render(); break;
     case "ca-nueva": caEditar(null, d.p); break;
