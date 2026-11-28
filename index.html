@@ -240,7 +240,7 @@ body.modo-carta .azulejo{background-color:#0B1430;
 .ca-hero svg{width:70px;height:70px;flex:none}
 .ca-hero h2{font-family:"Cinzel",Georgia,serif;font-weight:700;font-size:26px;margin:0;color:#E9C46A;letter-spacing:.03em}
 .ca-hero p{margin:4px 0 0;color:#C9D3EA;font-size:15px}
-.ca-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:2px}
+.ca-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .ca-tabs button{flex:none;border:1px solid #2C3F75;background:#14244D;color:#C9D3EA;border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer}
 .ca-tabs button.on{background:#E9C46A;border-color:#E9C46A;color:#14244D}
 .ca-carta{background:var(--papel);color:var(--tinta);border-radius:18px;padding:16px 16px 12px;margin-bottom:16px;border:2px solid var(--oro);
@@ -271,6 +271,15 @@ body.modo-carta .azulejo{background-color:#0B1430;
 .ca-nota-noche{color:#C9D3EA;font-size:14px;margin:0 0 14px}
 body.modo-carta .vista > .btn{background:#14244D;color:#E9C46A;border-color:#2C3F75}
 body.modo-carta input,body.modo-carta select,body.modo-carta textarea{background:#FFF9EC;color:#2A2014;border-color:#D9C79F}
+.ca-pers{display:flex;flex-direction:column;gap:8px}
+.ca-per{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;cursor:pointer;
+  background:#14244D;border:1px solid #2C3F75;border-radius:14px;padding:12px 14px;color:#F7F0E1;font:inherit}
+.ca-per b{display:block;font-family:"Cinzel",Georgia,serif;font-size:17px;color:#E9C46A}
+.ca-per small{display:block;color:#C9D3EA;font-size:13px;margin-top:2px}
+.ca-per i{font-style:normal;color:#E9C46A;font-size:18px}
+.ca-per.on{border-color:#E9C46A}
+.ca-per.vacia{opacity:.55}
+.ca-pers .ca-carta{margin:0 0 6px}
 .ca-lnk{background:none;border:0;color:#7A4E00;font-weight:700;cursor:pointer;padding:2px 0;font-size:13px}
 
 /* Configuración de avisos */
@@ -338,7 +347,7 @@ const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto"
 const MES_C = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 
 /* ---------- Estado ---------- */
-const S = { carta:{ unsub:[], personas:[], items:[], estados:{}, cfg:null, tab:"mia", temp:null }, nm:[], nmQ:"", unsubNm:null, uid:null, yo:null, esAdmin:false, miembros:[], lunes:null, dias:{}, vista:"hub", diaSel:null, esJugador:false, nombreQ:"", q:null,
+const S = { carta:{ unsub:[], personas:[], items:[], estados:{}, cfg:null, tab:"mia", temp:null, abiertos:new Set() }, nm:[], nmQ:"", unsubNm:null, uid:null, yo:null, esAdmin:false, miembros:[], lunes:null, dias:{}, vista:"hub", diaSel:null, esJugador:false, nombreQ:"", q:null,
             unsubDias:null, unsubMiem:null, parts:null, nu:{ u:"", n:"", id:"", t:"casa" } };
 
 /* ---------- Utilidades ---------- */
@@ -585,7 +594,7 @@ function vCarta() {
   if (encargos.length) tabs.push(["encargos", `Mis encargos (${encargos.length})`]);
   if (orgPers.length) tabs.push(["todas", S.uid === c.gestionaMadre && S.uid !== c.organiza ? `Carta de ${orgPers[0].nombre}` : "Todas las cartas"]);
   const tab = tabs.some(x => x[0] === t) ? t : "mia";
-  let h = `<div class="ca-hero">${estrella()}<div><h2>Mi Carta</h2><p>Hasta el 6 de enero, los Reyes Magos leen las cartas de la familia.</p></div></div>`;
+  let h = `<div class="ca-hero">${estrella()}<div><h2>Queridos Reyes Magos</h2><p>Hasta el 6 de enero leen las cartas de toda la familia.</p></div></div>`;
   if (tabs.length > 1) h += `<div class="ca-tabs">${tabs.map(([k, n]) => `<button data-act="ca-tab" data-t="${k}" class="${k === tab ? "on" : ""}">${n}</button>`).join("")}</div>`;
 
   if (tab === "mia") {
@@ -603,7 +612,16 @@ function vCarta() {
     const its = S.carta.items.filter(i => orgPers.some(P => P.id === i.para));
     const cuenta = k => its.filter(i => (caEstado(i.id)?.estado || "pendiente") === k).length;
     h += `<div class="ca-res">${CA_ESTADOS.map(([k, n]) => `<span>${n}: ${cuenta(k)}</span>`).join("")}</div>`;
-    orgPers.forEach(P => h += caCartaHTML(P, "org"));
+    // Una fila por persona; al tocarla se abre su carta
+    const ab = S.carta.abiertos;
+    h += `<div class="ca-pers">${orgPers.map(P => {
+      const xs = its.filter(i => i.para === P.id), pend = xs.filter(i => (caEstado(i.id)?.estado || "pendiente") === "pendiente").length;
+      const res = !xs.length ? "Sin peticiones" : pend ? `${xs.length} regalo${xs.length > 1 ? "s" : ""} · ${pend} pendiente${pend > 1 ? "s" : ""}` : `${xs.length} regalo${xs.length > 1 ? "s" : ""} · todo en marcha ✓`;
+      const open = ab.has(P.id);
+      return `<button class="ca-per${open ? " on" : ""}${!xs.length ? " vacia" : ""}" data-act="ca-abrir" data-p="${P.id}" aria-expanded="${open}">
+          <span><b>${esc(P.nombre)}</b><small>${res}</small></span><i>${open ? "▴" : "▾"}</i></button>
+        ${open ? caCartaHTML(P, "org") : ""}`;
+    }).join("")}</div>`;
   }
   return h;
 }
@@ -937,7 +955,7 @@ function bloqueAvisos() {
 
 function limpiar() {
   S.unsubDias?.(); S.unsubMiem?.(); S.unsubNm?.(); (S.carta?.unsub || []).forEach(f => f());
-  S.carta = { unsub:[], personas:[], items:[], estados:{}, cfg:null, tab:"mia", temp:null };
+  S.carta = { unsub:[], personas:[], items:[], estados:{}, cfg:null, tab:"mia", temp:null, abiertos:new Set() };
   Object.assign(S, { uid:null, yo:null, esAdmin:false, miembros:[], dias:{}, unsubDias:null, unsubMiem:null, parts:null, diaSel:null, esJugador:false, nombreQ:"", q:null, vista:"hub", avisos:null, token:null, nm:[], nmQ:"", unsubNm:null });
   cerrarSheet();
 }
@@ -1448,6 +1466,7 @@ document.addEventListener("click", ev => {
     case "nm-editar": nmEditar(d.id); break;
     case "nm-importar": nmImportar(); break;
     case "ca-tab": S.carta.tab = d.t; render(); break;
+    case "ca-abrir": S.carta.abiertos.has(d.p) ? S.carta.abiertos.delete(d.p) : S.carta.abiertos.add(d.p); render(); break;
     case "ca-nueva": caEditar(null, d.p); break;
     case "ca-editar": caEditar(d.id); break;
     case "ca-regalo": caRegalo(d.p); break;
