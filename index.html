@@ -20,7 +20,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Young+Serif&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Young+Serif&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --azul:#0F7A66; --sobre-azul:#fff; --azafran:#F2B33D; --tomate:#D64933;
@@ -225,6 +225,54 @@ body.modo-nm .azulejo{background-color:#6FA8DC;
 .nm-txt small{display:block;color:var(--suave);font-size:13px}
 .nm-vacio{color:var(--suave);padding:14px}
 
+/* ═══ Mi Carta: noche de Reyes, oro y pergamino ═══ */
+.t-carta{background:radial-gradient(circle at 80% 15%,#2B4C8C 0%,#14244D 45%,#0B1430 100%);grid-column:1/-1;min-height:120px;color:#F6EFE0}
+.t-carta .ti-t{font-family:"Cinzel",Georgia,serif;font-weight:700;letter-spacing:.04em;color:#E9C46A}
+.t-carta::after{background-image:radial-gradient(circle at 50% 50%,#E9C46A 0 1.5px,transparent 2px)!important;opacity:.6}
+body.modo-carta{--azul:#E9C46A;--sobre-azul:#14244D;--fondo:#0E1A3A;--papel:#F7F0E1;--tinta:#2A2014;--suave:#7A6A52;--linea:#E2D3B3;
+  --oro:#D4A537;--oro-claro:#E9C46A;--noche:#0E1A3A;color-scheme:dark;background:#0E1A3A}
+body.modo-carta .cab{background:#0B1430;border-color:#1E2E5C}
+body.modo-carta .marca{font-family:"Cinzel",Georgia,serif;font-weight:700;color:#E9C46A;letter-spacing:.03em}
+body.modo-carta .volver{color:#E9C46A}
+body.modo-carta .azulejo{background-color:#0B1430;
+  background-image:radial-gradient(circle at 50% 50%,#E9C46A 0 1.6px,transparent 2px),radial-gradient(circle at 25% 75%,#F7F0E1 0 1px,transparent 1.4px);background-size:22px 18px}
+.ca-hero{display:flex;gap:14px;align-items:center;color:#F7F0E1;margin:6px 0 16px}
+.ca-hero svg{width:70px;height:70px;flex:none}
+.ca-hero h2{font-family:"Cinzel",Georgia,serif;font-weight:700;font-size:26px;margin:0;color:#E9C46A;letter-spacing:.03em}
+.ca-hero p{margin:4px 0 0;color:#C9D3EA;font-size:15px}
+.ca-tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:16px;padding-bottom:2px}
+.ca-tabs button{flex:none;border:1px solid #2C3F75;background:#14244D;color:#C9D3EA;border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer}
+.ca-tabs button.on{background:#E9C46A;border-color:#E9C46A;color:#14244D}
+.ca-carta{background:var(--papel);color:var(--tinta);border-radius:18px;padding:16px 16px 12px;margin-bottom:16px;border:2px solid var(--oro);
+  box-shadow:0 0 0 5px #F7F0E1 inset,0 0 0 6px #D4A53755 inset,0 14px 30px -18px #000}
+.ca-carta h3{font-family:"Cinzel",Georgia,serif;font-weight:700;margin:0 0 2px;font-size:19px;color:#6B4E12}
+.ca-carta .ca-sal{font-style:italic;color:var(--suave);margin:0 0 10px;font-size:15px}
+.ca-item{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed #D9C79F}
+.ca-item:first-of-type{border-top:0}
+.ca-item .ca-ic{flex:none;font-size:20px;line-height:1.2}
+.ca-item .ca-tx{flex:1;min-width:0}
+.ca-item b{display:block;font-size:16px}
+.ca-item small{display:block;color:var(--suave);font-size:13px;overflow-wrap:anywhere}
+.ca-item a{color:#7A4E00;font-weight:600;font-size:13px}
+.ca-item .ca-acc{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ca-vacio{color:var(--suave);font-style:italic;margin:4px 0 10px}
+.ca-add{width:100%;margin-top:8px;border:1.5px dashed var(--oro);background:transparent;color:#6B4E12;border-radius:12px;padding:11px;font-weight:700;cursor:pointer}
+.ca-chip{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;background:#EFE3C6;color:#6B4E12}
+.ca-chip.pendiente{background:#F3E7E7;color:#8A2D2D}
+.ca-chip.comprado{background:#E4EEDD;color:#2F6B2F}
+.ca-chip.camino{background:#E3EAF6;color:#24508F}
+.ca-chip.casa{background:#EFE6F6;color:#5C3A8A}
+.ca-chip.envuelto{background:#E9C46A;color:#4A3600}
+.ca-org{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ca-org select{width:auto;margin:0;padding:6px 8px;font-size:13px;background:#FFF9EC;border-color:#D9C79F}
+.ca-aviso{background:#FFF3D6;border:1px solid #E9C46A;color:#6B4E12;border-radius:10px;padding:4px 8px;font-size:12px;font-weight:600;margin-top:4px;display:inline-block}
+.ca-res{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px}
+.ca-res span{background:#14244D;color:#E9C46A;border:1px solid #2C3F75;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+.ca-nota-noche{color:#C9D3EA;font-size:14px;margin:0 0 14px}
+body.modo-carta .vista > .btn{background:#14244D;color:#E9C46A;border-color:#2C3F75}
+body.modo-carta input,body.modo-carta select,body.modo-carta textarea{background:#FFF9EC;color:#2A2014;border-color:#D9C79F}
+.ca-lnk{background:none;border:0;color:#7A4E00;font-weight:700;cursor:pointer;padding:2px 0;font-size:13px}
+
 /* Configuración de avisos */
 .av-card{background:var(--papel);border:1px solid var(--linea);border-radius:14px;padding:14px;margin-bottom:12px}
 .av-card.off{opacity:.6}
@@ -290,7 +338,7 @@ const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto"
 const MES_C = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 
 /* ---------- Estado ---------- */
-const S = { nm:[], nmQ:"", unsubNm:null, uid:null, yo:null, esAdmin:false, miembros:[], lunes:null, dias:{}, vista:"hub", diaSel:null, esJugador:false, nombreQ:"", q:null,
+const S = { carta:{ unsub:[], personas:[], items:[], estados:{}, cfg:null, tab:"mia", temp:null }, nm:[], nmQ:"", unsubNm:null, uid:null, yo:null, esAdmin:false, miembros:[], lunes:null, dias:{}, vista:"hub", diaSel:null, esJugador:false, nombreQ:"", q:null,
             unsubDias:null, unsubMiem:null, parts:null, nu:{ u:"", n:"", id:"", t:"casa" } };
 
 /* ---------- Utilidades ---------- */
@@ -339,6 +387,7 @@ onAuthStateChanged(auth, async u => {
   pintarApp();
   escucharMiembros();
   escucharNomeolvides();
+  escucharCarta();
   if (S.yo) escucharSemana();
   if (S.esJugador) cargarEstadoQuiniela();
   irAlEnlace();
@@ -415,6 +464,252 @@ function vAvisos() {
 async function guardarAvisos() {
   try { await setDoc(doc(db, "famileo_config", "avisos"), S.cfg); toast("Avisos guardados."); }
   catch (e) { toast("No se pudo guardar (" + e.code + ")."); }
+}
+
+/* ═══════════════ MI CARTA (Reyes Magos) ═══════════════ */
+const CARTA_APERTURA_2026 = "2026-11-28";       // este año se abre ya; los siguientes, el 1 de diciembre
+const CA_ESTADOS = [["pendiente","Pendiente"],["comprado","Comprado"],["camino","En camino"],["casa","En casa"],["envuelto","Envuelto"]];
+function temporadaCarta() {
+  const h = new Date(), y = h.getFullYear(), m = h.getMonth() + 1, d = h.getDate();
+  if (m === 12) return String(y);
+  if (m === 1 && d <= 7) return String(y - 1);
+  if (iso(h) >= CARTA_APERTURA_2026 && y === 2026) return "2026";
+  return null;   // fuera de temporada: la carta queda archivada
+}
+function estrella(c = "#E9C46A") {
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="cola" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
+    <path d="M44 44 L96 96 L90 98 L40 50 Z" fill="url(#cola)"/>
+    <path d="M38 6 L44 32 L70 38 L44 44 L38 70 L32 44 L6 38 L32 32 Z" fill="${c}"/>
+    <path d="M38 22 L41 35 L54 38 L41 41 L38 54 L35 41 L22 38 L35 35 Z" fill="#FFF8E1" opacity=".85"/></svg>`;
+}
+const caUniq = a => [...new Set(a.filter(Boolean))];
+const caCfg = () => S.carta.cfg || {};
+const caPersona = id => S.carta.personas.find(p => p.id === id);
+const caNombre = uid => S.miembros.find(m => m.id === uid)?.nombre || "alguien";
+// Quién organiza los regalos de una persona: mamá, salvo los de mamá (Cristina)
+function caOrg(P) { const c = caCfg(); return P && P.uid && P.uid === c.organiza ? c.gestionaMadre : c.organiza; }
+function caLectoresPide(P, compra) { return caUniq([...(P.gestores || []), ...(P.padrinos || []), caOrg(P), compra]); }
+function caLectoresRegalo(autor, P, compra) { return caUniq([autor, caOrg(P), compra]).filter(u => u !== P.uid); }
+function caLectoresEstado(P, compra) {
+  const fam = P.uid ? (P.padrinos || []) : [...(P.gestores || []), ...(P.padrinos || [])];
+  return caUniq([caOrg(P), compra, ...fam]).filter(u => u !== P.uid);
+}
+const caItemsDe = (pid, tipo) => S.carta.items.filter(i => i.para === pid && (!tipo || i.tipo === tipo));
+const caEstado = id => S.carta.estados[id] || null;
+
+function escucharCarta() {
+  S.carta.temp = temporadaCarta();
+  if (!S.carta.temp || !S.yo) return;
+  const u = S.carta.unsub;
+  u.push(onSnapshot(doc(db, "carta_config", "roles"), d => { S.carta.cfg = d.data() || {}; render(); }, () => {}));
+  u.push(onSnapshot(collection(db, "carta_personas"), sn => {
+    S.carta.personas = sn.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.nombre).localeCompare(b.nombre));
+    S.carta.cargado = true; render(); }, () => {}));
+  u.push(onSnapshot(query(collection(db, "carta_items"), where("lectores", "array-contains", S.uid)), sn => {
+    S.carta.items = sn.docs.map(d => ({ id: d.id, ...d.data() })).filter(i => i.temporada === S.carta.temp)
+      .sort((a, b) => (a.ts?.seconds || 0) - (b.ts?.seconds || 0)); render(); }, () => {}));
+  u.push(onSnapshot(query(collection(db, "carta_estado"), where("lectores", "array-contains", S.uid)), sn => {
+    S.carta.estados = {}; sn.forEach(d => S.carta.estados[d.id] = d.data()); render(); }, () => {}));
+}
+
+// Mi propia persona (se crea sola la primera vez)
+async function caAsegurarMia() {
+  if (!S.carta.cargado || S.carta.creando || caPersona(S.uid)) return;
+  S.carta.creando = true;
+  try { await setDoc(doc(db, "carta_personas", S.uid), { nombre: S.yo?.nombre || S.nombreQ || "Yo", uid: S.uid, gestores: [S.uid], padrinos: [] }); } catch {}
+}
+
+function estadoCarta() {
+  const c = caCfg(), mias = caItemsDe(S.uid, "pide").length;
+  if (S.uid === c.organiza || S.uid === c.gestionaMadre) {
+    const org = S.carta.items.filter(i => caOrg(caPersona(i.para)) === S.uid);
+    const falta = org.filter(i => (caEstado(i.id)?.estado || "pendiente") === "pendiente").length;
+    if (org.length) return falta ? `Faltan ${falta} regalo${falta > 1 ? "s" : ""} por comprar` : "¡Todo comprado!";
+  }
+  return mias ? `Llevas ${mias} petici${mias > 1 ? "ones" : "ón"} en tu carta` : "Escribe tu carta a los Reyes Magos";
+}
+
+function caChip(id) { const e = caEstado(id)?.estado || "pendiente"; return `<span class="ca-chip ${e}">${CA_ESTADOS.find(x => x[0] === e)[1]}</span>`; }
+function caEnlace(u) { return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Ver enlace ↗</a>` : ""; }
+
+// Línea de una petición. modo: "mia" | "ahijado" | "org" | "encargo"
+function caItemHTML(i, modo) {
+  const ic = i.tipo === "regalo" ? "🎁" : "⭐";
+  const sub = [i.detalles ? esc(i.detalles) : "", i.tipo === "regalo" && modo !== "mia" ? `Quiere regalárselo ${esc(caNombre(i.autor))}` : ""].filter(Boolean).join(" · ");
+  let acc = "";
+  if (modo === "mia") acc = `<button class="ca-lnk" data-act="ca-editar" data-id="${i.id}">Editar</button>`;
+  if (modo === "ahijado") {
+    const e = caEstado(i.id);
+    if (e?.compra === S.uid) acc = `<span class="ca-chip camino">Te lo han encargado</span>`;
+    else if (e && e.estado && e.estado !== "pendiente") acc = `<span class="ca-chip comprado">🎁 Ya está cogido</span>`;
+  }
+  let org = "";
+  if (modo === "org" || modo === "encargo") {
+    const e = caEstado(i.id) || {};
+    const cambio = e.ts && i.editado && i.editado.seconds > e.ts.seconds && (e.estado || "pendiente") !== "pendiente";
+    org = `<div class="ca-org">
+      <select data-ca="estado" data-id="${i.id}" aria-label="Estado">${CA_ESTADOS.map(([k, t]) => `<option value="${k}"${(e.estado || "pendiente") === k ? " selected" : ""}>${t}</option>`).join("")}</select>
+      ${modo === "org" ? `<select data-ca="compra" data-id="${i.id}" aria-label="Quién lo compra"><option value="">Lo compra: tú</option>${S.miembros.filter(m => m.id !== S.uid && m.id !== caPersona(i.para)?.uid)
+        .map(m => `<option value="${m.id}"${e.compra === m.id ? " selected" : ""}>Lo compra: ${esc(m.nombre)}</option>`).join("")}</select>` : ""}
+    </div>${cambio ? `<span class="ca-aviso">✏️ Lo han cambiado después de comprarlo</span>` : ""}`;
+    acc = caChip(i.id);
+  }
+  return `<div class="ca-item"><span class="ca-ic">${ic}</span><div class="ca-tx"><b>${esc(i.que)}</b>${sub ? `<small>${sub}</small>` : ""}${caEnlace(i.enlace)}${org}</div>
+    ${acc ? `<div class="ca-acc">${acc}</div>` : ""}</div>`;
+}
+
+function caCartaHTML(P, modo, titulo) {
+  const items = caItemsDe(P.id, modo === "org" ? null : "pide");
+  const pads = (P.padrinos || []).map(caNombre).join(" y ");
+  const pie = modo === "mia" ? `<button class="ca-add" data-act="ca-nueva" data-p="${P.id}">+ Añadir una petición</button>` :
+              modo === "ahijado" ? `<button class="ca-add" data-act="ca-regalo" data-p="${P.id}">🎁 Quiero regalarle algo</button>` : "";
+  return `<article class="ca-carta"><h3>${esc(titulo || `Carta de ${P.nombre}`)}</h3>
+    <p class="ca-sal">${modo === "mia" ? "Queridos Reyes Magos: este año os pido…" : (pads && !P.uid ? `Padrino${(P.padrinos || []).length > 1 ? "s" : ""}: ${esc(pads)}` : "Queridos Reyes Magos…")}</p>
+    ${items.length ? items.map(i => caItemHTML(i, modo)).join("") : `<p class="ca-vacio">${modo === "mia" ? "Todavía no has pedido nada." : "Todavía no hay peticiones."}</p>`}
+    ${modo === "mia" && !P.uid ? `<button class="ca-lnk" data-act="ca-hijo" data-p="${P.id}">Editar nombre y padrinos</button>` : ""}
+    ${pie}</article>`;
+}
+
+function vCarta() {
+  const c = caCfg(), t = S.carta.tab;
+  if (!c.organiza) return `<div class="ca-hero">${estrella()}<div><h2>Mi Carta</h2><p>Falta configurar quién organiza los Reyes.</p></div></div>
+    <p class="ca-nota-noche">${S.esAdmin ? "Entra en Ajustes de OlApp → Mi Carta y elige quién organiza y quién lleva los regalos de mamá." : "José tiene que terminar de prepararla. ¡Vuelve en un rato!"}</p>`;
+  const mia = caPersona(S.uid);
+  const hijos = S.carta.personas.filter(P => !P.uid && (P.gestores || []).includes(S.uid));
+  const ahijados = S.carta.personas.filter(P => (P.padrinos || []).includes(S.uid));
+  const orgPers = S.carta.personas.filter(P => caOrg(P) === S.uid && P.uid !== S.uid);
+  const encargos = S.carta.items.filter(i => caEstado(i.id)?.compra === S.uid && caOrg(caPersona(i.para)) !== S.uid && caPersona(i.para));
+  const misRegalos = S.carta.items.filter(i => i.tipo === "regalo" && i.autor === S.uid);
+  const tabs = [["mia", "Mi carta"]];
+  if (ahijados.length) tabs.push(["ahijados", "Mis ahijados"]);
+  if (encargos.length) tabs.push(["encargos", `Mis encargos (${encargos.length})`]);
+  if (orgPers.length) tabs.push(["todas", S.uid === c.gestionaMadre && S.uid !== c.organiza ? `Carta de ${orgPers[0].nombre}` : "Todas las cartas"]);
+  const tab = tabs.some(x => x[0] === t) ? t : "mia";
+  let h = `<div class="ca-hero">${estrella()}<div><h2>Mi Carta</h2><p>Hasta el 6 de enero, los Reyes Magos leen las cartas de la familia.</p></div></div>`;
+  if (tabs.length > 1) h += `<div class="ca-tabs">${tabs.map(([k, n]) => `<button data-act="ca-tab" data-t="${k}" class="${k === tab ? "on" : ""}">${n}</button>`).join("")}</div>`;
+
+  if (tab === "mia") {
+    h += mia ? caCartaHTML(mia, "mia", "Mi carta") : `<p class="ca-nota-noche">Preparando tu carta…</p>`;
+    hijos.forEach(P => h += caCartaHTML(P, "mia"));
+    h += `<button class="btn ancho" data-act="ca-hijo" style="margin-bottom:12px">+ Escribir la carta de un hijo</button>`;
+    h += `<article class="ca-carta"><h3>Lo que quiero regalar</h3><p class="ca-sal">Solo lo ves tú y quien organiza los Reyes; el que lo recibe, nunca.</p>
+      ${misRegalos.length ? misRegalos.map(i => caItemHTML({ ...i, detalles: [`Para ${caPersona(i.para)?.nombre || "?"}`, i.detalles].filter(Boolean).join(" · ") }, "mia")).join("") : `<p class="ca-vacio">Nada todavía.</p>`}
+      <button class="ca-add" data-act="ca-regalo">🎁 Quiero regalarle algo a alguien</button></article>`;
+  }
+  if (tab === "ahijados") ahijados.forEach(P => h += caCartaHTML(P, "ahijado"));
+  if (tab === "encargos") h += `<article class="ca-carta"><h3>Lo que te han encargado</h3><p class="ca-sal">Ve cambiando el estado según avances.</p>
+    ${encargos.map(i => caItemHTML({ ...i, detalles: [`Para ${caPersona(i.para)?.nombre}`, i.detalles].filter(Boolean).join(" · ") }, "encargo")).join("")}</article>`;
+  if (tab === "todas") {
+    const its = S.carta.items.filter(i => orgPers.some(P => P.id === i.para));
+    const cuenta = k => its.filter(i => (caEstado(i.id)?.estado || "pendiente") === k).length;
+    h += `<div class="ca-res">${CA_ESTADOS.map(([k, n]) => `<span>${n}: ${cuenta(k)}</span>`).join("")}</div>`;
+    orgPers.forEach(P => h += caCartaHTML(P, "org"));
+  }
+  return h;
+}
+
+function caEditar(id, paraId) {
+  const i = id ? S.carta.items.find(x => x.id === id) : null;
+  const P = caPersona(i ? i.para : paraId); if (!P) return;
+  const regalo = i ? i.tipo === "regalo" : false;
+  abrirSheet(`<h3>${i ? "Editar" : "Nueva petición"}</h3><p class="sub">${regalo ? `Regalo para ${esc(P.nombre)}` : `Carta de ${esc(P.nombre)}`}</p>
+    <label class="campo">¿Qué ${regalo ? "quieres regalar" : "pides"}?<input id="ca-q" maxlength="90" value="${esc(i?.que || "")}" placeholder="Unas zapatillas de running"></label>
+    <label class="campo">Detalles (talla, color, modelo…)<textarea id="ca-d" maxlength="300" placeholder="Talla 42, en azul">${esc(i?.detalles || "")}</textarea></label>
+    <label class="campo">Enlace (opcional)<input id="ca-e" type="url" inputmode="url" value="${esc(i?.enlace || "")}" placeholder="https://…"></label>
+    <div class="pie">${i ? `<button class="btn quitar" data-act="ca-borrar">Borrar</button>` : ""}<button class="btn" data-act="cerrar">Cancelar</button><button class="btn prim" data-act="ca-ok">Guardar</button></div>`,
+  async (ev, v) => {
+    const a = ev.target.closest("[data-act]")?.dataset.act;
+    if (a === "ca-borrar") {
+      if (!confirm("¿Borrar esta petición?")) return;
+      cerrarSheet();
+      try { const b = writeBatch(db); if (caEstado(i.id)) b.delete(doc(db, "carta_estado", i.id)); b.delete(doc(db, "carta_items", i.id)); await b.commit(); }
+      catch (e) { toast("No se pudo borrar (" + e.code + ")."); }
+      return;
+    }
+    if (a !== "ca-ok") return;
+    const que = v.querySelector("#ca-q").value.trim(), detalles = v.querySelector("#ca-d").value.trim();
+    let enlace = v.querySelector("#ca-e").value.trim();
+    if (!que) { toast("Escribe qué es."); return; }
+    if (enlace && !/^https?:\/\//i.test(enlace)) enlace = "https://" + enlace;
+    cerrarSheet();
+    try {
+      if (i) await updateDoc(doc(db, "carta_items", i.id), { que, detalles, enlace, editado: serverTimestamp() });
+      else await setDoc(doc(collection(db, "carta_items")), { tipo: "pide", para: P.id, autor: S.uid, que, detalles, enlace,
+        temporada: S.carta.temp, lectores: caLectoresPide(P, null), ts: serverTimestamp() });
+      toast("Guardado ⭐");
+    } catch (e) { toast("No se pudo guardar (" + e.code + ")."); }
+  });
+}
+
+function caRegalo(paraId) {
+  const opciones = S.carta.personas.filter(P => P.uid !== S.uid);
+  if (!opciones.length) { toast("Todavía no hay cartas de nadie más."); return; }
+  abrirSheet(`<h3>Quiero regalar algo</h3><p class="sub">Quien lo recibe no lo verá nunca.</p>
+    <label class="campo">¿A quién?<select id="cr-p">${opciones.map(P => `<option value="${P.id}"${P.id === paraId ? " selected" : ""}>${esc(P.nombre)}</option>`).join("")}</select></label>
+    <label class="campo">¿Qué le quieres regalar?<input id="cr-q" maxlength="90"></label>
+    <label class="campo">Detalles (opcional)<textarea id="cr-d" maxlength="300"></textarea></label>
+    <label class="campo">Enlace (opcional)<input id="cr-e" type="url" inputmode="url" placeholder="https://…"></label>
+    <div class="pie"><button class="btn" data-act="cerrar">Cancelar</button><button class="btn prim" data-act="cr-ok">Guardar</button></div>`,
+  async (ev, v) => {
+    if (!ev.target.closest('[data-act="cr-ok"]')) return;
+    const P = caPersona(v.querySelector("#cr-p").value), que = v.querySelector("#cr-q").value.trim();
+    let enlace = v.querySelector("#cr-e").value.trim();
+    if (!que) { toast("Escribe qué le quieres regalar."); return; }
+    if (enlace && !/^https?:\/\//i.test(enlace)) enlace = "https://" + enlace;
+    cerrarSheet();
+    try { await setDoc(doc(collection(db, "carta_items")), { tipo: "regalo", para: P.id, autor: S.uid, que, detalles: v.querySelector("#cr-d").value.trim(),
+      enlace, temporada: S.carta.temp, lectores: caLectoresRegalo(S.uid, P, null), ts: serverTimestamp() }); toast("Apuntado 🎁"); }
+    catch (e) { toast("No se pudo guardar (" + e.code + ")."); }
+  });
+}
+
+// Carta de un hijo (sobrino): nombre y padrinos
+function caHijo(pid) {
+  const P = pid ? caPersona(pid) : { nombre: "", padrinos: [], gestores: [S.uid] };
+  const cand = S.miembros.filter(m => m.id !== S.uid);
+  abrirSheet(`<h3>${pid ? "Editar carta" : "Carta de un hijo"}</h3><p class="sub">Sus padrinos podrán ver lo que pide.</p>
+    <label class="campo">Nombre del niño<input id="ch-n" maxlength="40" value="${esc(P.nombre)}" placeholder="Pablo"></label>
+    <div class="campo" style="margin-top:12px;font-weight:600;font-size:14px">Padrinos (marca uno o dos)</div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">${cand.map(m => `<label class="chk"><input type="checkbox" class="ch-pad" value="${m.id}"${(P.padrinos || []).includes(m.id) ? " checked" : ""}> ${esc(m.nombre)}</label>`).join("")}</div>
+    <div class="pie">${pid ? `<button class="btn quitar" data-act="ch-borrar">Borrar carta</button>` : ""}<button class="btn" data-act="cerrar">Cancelar</button><button class="btn prim" data-act="ch-ok">Guardar</button></div>`,
+  async (ev, v) => {
+    const a = ev.target.closest("[data-act]")?.dataset.act;
+    if (a === "ch-borrar") {
+      if (!confirm(`¿Borrar la carta de ${P.nombre} y sus peticiones?`)) return;
+      cerrarSheet();
+      try { const b = writeBatch(db); caItemsDe(pid, "pide").forEach(i => b.delete(doc(db, "carta_items", i.id))); b.delete(doc(db, "carta_personas", pid)); await b.commit(); }
+      catch (e) { toast("No se pudo borrar (" + e.code + ")."); }
+      return;
+    }
+    if (a !== "ch-ok") return;
+    const nombre = v.querySelector("#ch-n").value.trim(), padrinos = [...v.querySelectorAll(".ch-pad:checked")].map(x => x.value);
+    if (!nombre) { toast("Escribe el nombre."); return; }
+    cerrarSheet();
+    try {
+      const ref = pid ? doc(db, "carta_personas", pid) : doc(collection(db, "carta_personas"));
+      const nuevo = { nombre, padrinos, gestores: P.gestores || [S.uid] };
+      const b = writeBatch(db);
+      b.set(ref, nuevo, { merge: true });
+      // Si cambian los padrinos, se actualiza quién puede leer cada petición
+      if (pid) caItemsDe(pid, "pide").forEach(i => b.update(doc(db, "carta_items", i.id), { lectores: caLectoresPide({ ...P, ...nuevo }, caEstado(i.id)?.compra) }));
+      await b.commit(); toast("Guardado ⭐");
+    } catch (e) { toast("No se pudo guardar (" + e.code + ")."); }
+  });
+}
+
+// La organizadora cambia el estado o el encargado; el encargado solo el estado
+async function caCambiar(id, campo, valor) {
+  const i = S.carta.items.find(x => x.id === id), P = i && caPersona(i.para); if (!P) return;
+  const e = caEstado(id) || {}, esOrg = caOrg(P) === S.uid;
+  try {
+    if (!esOrg) { await updateDoc(doc(db, "carta_estado", id), { estado: valor, ts: serverTimestamp() }); return; }
+    const compra = campo === "compra" ? (valor || null) : (e.compra || null);
+    const estado = campo === "estado" ? valor : (e.estado || "pendiente");
+    const b = writeBatch(db);
+    b.set(doc(db, "carta_estado", id), { estado, compra, item: id, lectores: caLectoresEstado(P, compra), ts: serverTimestamp() });
+    if (campo === "compra") b.update(doc(db, "carta_items", id), { lectores: i.tipo === "pide" ? caLectoresPide(P, compra) : caLectoresRegalo(i.autor, P, compra) });
+    await b.commit();
+  } catch (x) { toast("No se pudo guardar (" + x.code + ")."); }
 }
 
 /* ═══════════════ NOMEOLVIDES ═══════════════ */
@@ -592,6 +887,7 @@ function irAlEnlace() {
   if (h === "quiniela" && S.esJugador) setVista("quiniela");
   else if ((h === "casa" || h === "mia") && S.yo) setVista(h);
   else if (h === "nm") setVista("nm");
+  else if (h === "carta" && S.carta.temp && S.yo) setVista("carta");
   history.replaceState(null, "", location.pathname);
 }
 
@@ -640,7 +936,8 @@ function bloqueAvisos() {
 }
 
 function limpiar() {
-  S.unsubDias?.(); S.unsubMiem?.(); S.unsubNm?.();
+  S.unsubDias?.(); S.unsubMiem?.(); S.unsubNm?.(); (S.carta?.unsub || []).forEach(f => f());
+  S.carta = { unsub:[], personas:[], items:[], estados:{}, cfg:null, tab:"mia", temp:null };
   Object.assign(S, { uid:null, yo:null, esAdmin:false, miembros:[], dias:{}, unsubDias:null, unsubMiem:null, parts:null, diaSel:null, esJugador:false, nombreQ:"", q:null, vista:"hub", avisos:null, token:null, nm:[], nmQ:"", unsubNm:null });
   cerrarSheet();
 }
@@ -731,11 +1028,12 @@ function render() {
   $("#yo-n").textContent = S.yo?.nombre || S.nombreQ || "";
   $("#yo").hidden = v !== "hub";
   $("#volver").hidden = v === "hub";
-  $("#titulo").textContent = { hub:"OlApp", admin:"Ajustes", quiniela:"La Quiniela", avisos:"Avisos", nm:"Nomeolvides" }[v] || "La Planilla";
+  $("#titulo").textContent = { hub:"OlApp", admin:"Ajustes", quiniela:"La Quiniela", avisos:"Avisos", nm:"Nomeolvides", carta:"Mi Carta" }[v] || "La Planilla";
   $("#seg").hidden = !enPlanilla || !S.yo;
   document.querySelectorAll("#seg button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   document.body.classList.toggle("modo-q", q);
   document.body.classList.toggle("modo-nm", v === "nm");
+  document.body.classList.toggle("modo-carta", v === "carta");
   $("#qwrap").hidden = !q; view.hidden = q;
   if (q) { const f = $("#qframe"); if (!f.dataset.cargado) { f.src = QUINIELA_URL; f.dataset.cargado = "1"; } return; }
   if (v !== "avisos" && v !== "nm") view.dataset.pintado = "";
@@ -745,6 +1043,7 @@ function render() {
     else { $("#nm-hoy").innerHTML = nmHoyHTML(); $("#nm-lista").innerHTML = nmListaHTML(); }
     return;
   }
+  if (v === "carta") { view.innerHTML = vCarta(); if (!caPersona(S.uid) && S.carta.cfg) caAsegurarMia(); return; }
   if (v === "hub") view.innerHTML = vHub();
   else if (v === "admin") view.innerHTML = vAdmin();
   else if (!S.yo) view.innerHTML = `<div class="aviso mal"><p>Añádete a la familia en Ajustes para ver la planilla.</p></div>`;
@@ -793,9 +1092,10 @@ function vHub() {
   const tiles = [];
   if (S.yo) tiles.push(`<button class="tile t-plan" data-v="mia"><span class="ti-ic">🍽️</span><span class="ti-t">La Planilla</span><span class="ti-s">${esc(estadoPlanilla())}</span></button>`);
   tiles.push(`<button class="tile t-nm" data-v="nm"><span class="ti-ic">${flor("#DCEBFA", "#FFFFFF")}</span><span class="ti-t">Nomeolvides</span><span class="ti-s">${esc(estadoNm())}</span></button>`);
+  if (S.carta.temp && S.yo) tiles.push(`<button class="tile t-carta" data-v="carta"><span class="ti-ic">${estrella()}</span><span class="ti-t">Mi Carta</span><span class="ti-s">${esc(estadoCarta())}</span></button>`);
   if (S.esJugador) tiles.push(`<button class="tile t-quin" data-v="quiniela"><span class="ti-ic">⚽</span><span class="ti-t">La Quiniela</span><span class="ti-s">${esc(estadoQuiniela())}</span></button>`);
   return bannerInstalar() + `<p class="saludo">${nombre ? `Hola, ${esc(nombre)}` : "Hola"}</p>
-    <div class="tiles">${[...tiles.filter(t => !t.includes("t-nm")), ...tiles.filter(t => t.includes("t-nm"))].join("")}</div>
+    <div class="tiles">${[...tiles.filter(t => !t.includes("t-nm") && !t.includes("t-carta")), ...tiles.filter(t => t.includes("t-carta")), ...tiles.filter(t => t.includes("t-nm"))].join("")}</div>
     ${bloqueAvisos()}
     <p style="margin:4px 0 12px"><button class="lnk" data-act="clave">🔑 Cambiar mi contraseña</button></p>
     ${S.esAdmin ? `<button class="btn ancho" data-v="admin">⚙️ Ajustes de OlApp</button>` : ""}`;
@@ -937,6 +1237,10 @@ function vAdmin() {
   const nu = S.nu;
   return `${faltoYo}
   <button class="btn prim ancho" data-act="cfg-avisos" style="margin-bottom:18px">🔔 Configurar avisos (horas y textos)</button>
+  <section class="bloque"><h2>⭐ Mi Carta</h2><div class="panel">
+    <label class="campo">Quién organiza los Reyes (ve todas las cartas menos la suya)<select id="cfg-org">${["", ...S.miembros.map(m => m.id)].map(id => `<option value="${id}"${(S.carta.cfg?.organiza || "") === id ? " selected" : ""}>${id ? esc(caNombre(id)) : "— Elige —"}</option>`).join("")}</select></label>
+    <label class="campo">Quién lleva los regalos de esa persona<select id="cfg-gm">${["", ...S.miembros.map(m => m.id)].map(id => `<option value="${id}"${(S.carta.cfg?.gestionaMadre || "") === id ? " selected" : ""}>${id ? esc(caNombre(id)) : "— Elige —"}</option>`).join("")}</select></label>
+    <p class="pista">Se guarda al elegir. Cambiarlo con cartas ya escritas no actualiza quién las ve: mejor dejarlo fijo desde el principio.</p></div></section>
   <section class="bloque"><h2>Familia en OlApp</h2>
     <div class="filas">${filas || `<p class="vacio-txt">Todavía no hay nadie. Empieza añadiendo gente desde la quiniela.</p>`}</div></section>
   <section class="bloque"><h2>Añadir desde la quiniela</h2>${parts}</section>
@@ -1143,6 +1447,11 @@ document.addEventListener("click", ev => {
     case "nm-nueva": nmEditar(null); break;
     case "nm-editar": nmEditar(d.id); break;
     case "nm-importar": nmImportar(); break;
+    case "ca-tab": S.carta.tab = d.t; render(); break;
+    case "ca-nueva": caEditar(null, d.p); break;
+    case "ca-editar": caEditar(d.id); break;
+    case "ca-regalo": caRegalo(d.p); break;
+    case "ca-hijo": caHijo(d.p); break;
     case "av-guardar": guardarAvisos(); break;
     case "av-def": if (confirm("¿Volver a los textos y horas originales? Tendrás que pulsar Guardar.")) {
       S.cfg = JSON.parse(JSON.stringify(AV_DEF)); $("#view").dataset.pintado = ""; render(); } break;
@@ -1164,6 +1473,12 @@ document.addEventListener("input", ev => {
 });
 
 document.addEventListener("change", async ev => {
+  const ca = ev.target.dataset.ca; if (ca) { caCambiar(ev.target.dataset.id, ca, ev.target.value); return; }
+  if (ev.target.id === "cfg-org" || ev.target.id === "cfg-gm") {
+    try { await setDoc(doc(db, "carta_config", "roles"), { [ev.target.id === "cfg-org" ? "organiza" : "gestionaMadre"]: ev.target.value }, { merge: true }); toast("Guardado."); }
+    catch (e) { toast("No se pudo guardar (" + e.code + ")."); }
+    return;
+  }
   if (campoAviso(ev.target)) return;
   const t = ev.target, id = t.dataset.id; if (!id) return;
   let upd = null;
